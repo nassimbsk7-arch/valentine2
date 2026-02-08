@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Question très importante</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(270deg, #ff4d6d, #6a00ff, #ff4d6d);
+  background-size: 600% 600%;
+  animation: bgMove 15s ease infinite;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+@keyframes bgMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.container {
+  margin-top: 90px;
+}
+
+button {
+  font-size: 22px;
+  padding: 15px 35px;
+  margin: 20px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+#yes {
+  background-color: #00ffcc;
+  color: black;
+}
+
+#no {
+  background-color: #444;
+  color: white;
+  position: absolute;
+}
+
+/* Cœurs */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  0% {transform: translateY(0) scale(1);}
+  100% {transform: translateY(-110vh) scale(1.5); opacity:0;}
+}
+
+/* Écran de chargement */
+#loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: #00ffcc;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 20px;
+  z-index: 9999;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+  <p>⏳ Chargement du système...</p>
+  <p id="percent">0%</p>
+</div>
+
+<div class="container">
+  <h1>Veux-tu être ma Valentine,<br>Asmaa Ines Luna Djadja ? ❤️</h1>
+  <button id="yes" onclick="yes()">OUI</button>
+  <button id="no" onmouseover="move()">NON</button>
+</div>
+
+<script>
+// Confettis légers
+setInterval(() => {
+  confetti({ particleCount: 15, spread: 80, origin: { y: 0.9 }});
+}, 2500);
+
+// Cœurs
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}, 600);
+
+// Bouton NON
+function move() {
+  if (navigator.vibrate) navigator.vibrate(50);
+  const btn = document.getElementById("no");
+  btn.style.left = Math.random() * 80 + "vw";
+  btn.style.top = Math.random() * 80 + "vh";
+}
+
+// Bouton OUI
+function yes() {
+  if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+
+  document.getElementById("loading").style.display = "flex";
+
+  let percent = 0;
+  const interval = setInterval(() => {
+    percent += Math.floor(Math.random() * 12);
+    if (percent >= 100) {
+      percent = 100;
+      clearInterval(interval);
+      showFinal();
+    }
+    document.getElementById("percent").innerText = percent + "%";
+  }, 300);
+}
+
+function showFinal() {
+  confetti({ particleCount: 350, spread: 160, origin: { y: 0.6 }});
+
+  document.body.innerHTML = `
+    <h1 style="margin-top:40px;">🎆 OUIIIII 🎆</h1>
+
+    <iframe
+      width="90%"
+      height="315"
+      src="https://www.youtube.com/embed/JAeUm1kJrlI?autoplay=1"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen
+      style="max-width:420px; border-radius:20px; margin-top:20px;">
+    </iframe>
+
+    <p style="margin-top:20px; font-size:18px;">
+      Rendez-vous le 14 février ❤️
+    </p>
+  `;
+}
+</script>
+
+</body>
+</html>
